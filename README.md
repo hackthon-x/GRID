@@ -1,328 +1,315 @@
-# 🌐 GRID – Network Intelligence Platform
+# GRID — Network Intelligence Platform
 
-> **SEE EVERY DEVICE. TRACK EVERY CHANGE. CONTROL YOUR NETWORK.**
+<p align="center">
+  <strong>SEE EVERY DEVICE. TRACK EVERY CHANGE. UNDERSTAND YOUR NETWORK.</strong>
+</p>
 
-GRID is a powerful desktop-based Network Intelligence Platform designed for Kali Linux. It helps users discover devices on their local network, identify device manufacturers and operating systems, monitor network activity, detect changes, and generate detailed network reports.
+<p align="center">
+  A desktop network intelligence and monitoring platform built for Kali Linux.
+</p>
 
-Built with **Python, PySide6, Scapy, and SQLite**, GRID combines network discovery capabilities with a modern SOC-inspired dashboard featuring a dark cyberpunk interface and neon-green accents.
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-1.1.0-brightgreen?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Platform-Kali%20Linux-blue?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Python-3.8%2B-yellow?style=for-the-badge&logo=python">
+  <img src="https://img.shields.io/badge/GUI-PySide6-41CD52?style=for-the-badge">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge">
+</p>
 
 ---
 
-## ✨ Features
+## Overview
 
-### 🔍 1. Network Discovery
-- Automatic detection of available network interfaces.
-- ARP-based network scanning powered by Scapy.
-- ICMP-based fallback scanning when root privileges are unavailable.
-- Discovery of active devices on the local network.
-- Configurable scanning timeout and intervals.
-- Support for wired, wireless, and virtual network interfaces.
+**GRID (Network Intelligence Platform)** is a desktop application designed to discover, identify, monitor, and analyze devices connected to a local network.
 
-### 🧠 2. Device Intelligence
-GRID automatically gathers useful information about discovered devices.
+Built primarily for Kali Linux, GRID combines network discovery, device intelligence, MAC address analysis, continuous monitoring, network topology visualization, and reporting in one graphical interface.
 
-- **IP Address Detection:** Identifies devices' local IP addresses.
-- **MAC Address Detection:** Retrieves MAC addresses when available.
-- **Manufacturer Identification:** Identifies device vendors using MAC OUI information.
-- **Hostname Resolution:** Resolves device hostnames through reverse DNS.
-- **Device Classification:** Categorizes devices as phones, laptops, routers, printers, IoT devices, and more.
-- **Operating System Estimation:** Estimates operating systems using hostname and manufacturer information.
+Instead of relying on multiple terminal commands and disconnected network utilities, GRID provides a centralized view of the devices operating on your network.
 
-### 📡 3. Continuous Network Monitoring
-Keep track of changes happening on your local network.
+Its main objective is to help users understand:
 
-- Detect newly connected devices.
-- Detect device IP address changes.
-- Identify devices going offline or coming back online.
-- Monitor network interface configuration changes.
-- Generate alerts for detected network events.
-- Perform periodic background scans.
-- Start and stop monitoring directly from the dashboard.
+- Which devices are connected to the network?
+- What IP and MAC addresses are they using?
+- Who manufactured their network adapters?
+- Which devices are new or have changed?
+- Are MAC addresses permanent, locally administered, or potentially randomized?
+- Which devices have gone offline?
+- What changes have occurred over time?
 
-### 💾 4. Database & Data Persistence
-GRID uses SQLite to store network information locally.
+GRID is designed for network administrators, cybersecurity professionals, IT engineers, security researchers, and users who want better visibility into their local networks.
 
-- Automatic database creation.
-- Device inventory storage.
-- Device history tracking.
-- Network event logging.
-- Trusted device management.
-- Scan history.
-- Database schema migrations.
-- Persistent information across application restarts.
+## Screenshots
 
-### 🖥️ 5. Modern Graphical Interface
+<!-- Add application screenshots to docs/screenshots/ and uncomment this section.
 
-GRID provides a SOC-inspired desktop interface.
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="GRID Dashboard" width="90%">
+</p>
 
-The application includes:
+<p align="center">
+  <img src="docs/screenshots/inventory.png" alt="Device Inventory" width="90%">
+</p>
 
-- **Dashboard:** Overview of discovered devices and network activity.
-- **Inventory:** Detailed list of discovered network devices.
-- **Topology:** Interactive visualization of network devices and their connections.
-- **Analytics:** Network statistics, charts, and trends.
-- **Notifications:** View alerts and detected network events.
-- **Reports:** Generate and export network reports.
-- **Settings:** Customize scanning, monitoring, and application preferences.
+<p align="center">
+  <img src="docs/screenshots/topology.png" alt="Network Topology" width="90%">
+</p>
 
-### 📊 6. Network Analytics
-- Network statistics and summary cards.
-- Device distribution charts.
-- Network activity trends.
+-->
+
+## Features
+
+### 1. Network Discovery
+
+Discover active devices on your local network.
+
+- ARP-based network discovery using Scapy.
+- ICMP fallback discovery when elevated privileges or Scapy are unavailable.
+- Automatic network interface detection.
+- Support for wired and wireless interfaces.
+- Subnet and CIDR detection.
+- Host response-time collection.
+- Detection source tracking.
+- Scan progress reporting.
+- Configurable scan timeout and intervals.
+
+GRID supports scanning the local subnet associated with the selected network interface.
+
+### 2. Advanced Device Intelligence
+
+GRID goes beyond simply listing IP addresses.
+
+It combines available network information and local intelligence to help identify devices.
+
+- Hostname resolution through reverse DNS.
+- MAC address manufacturer identification using OUI data.
+- Automatic device classification.
+- Operating system estimation.
+- Network interface association.
+- Device labeling and notes.
+- First-seen and last-seen timestamps.
+
+Device categories can include:
+
+- Phones
+- Laptops
+- Desktops
+- Routers
+- Printers
+- IoT devices
+- Network equipment
+- Other unidentified devices
+
+Device classification and operating system identification are heuristic estimates, not guaranteed identification.
+
+### 3. Dual MAC Address Detection
+
+<em>One of GRID 1.1.0's key capabilities.</em>
+
+GRID distinguishes between two different MAC address values:
+
+| MAC Address | Description |
+|---|---|
+| Current MAC | The address currently visible on the network. |
+| Permanent MAC | The factory-assigned hardware address, when available through an authorized and reliable source. |
+
+This distinction helps users investigate MAC address changes and possible address randomization.
+
+**MAC classification:**
+
+- Permanent
+- Randomized (suspected)
+- Locally Administered
+- Unverified
+- Unknown
+
+**Permanent MAC detection sources:**
+
+- Linux: `ethtool -P`
+- Windows: PowerShell / CIM adapter information
+- macOS: `networksetup`
+- Authorized router or access-point management API, when explicitly configured and supported.
+
+**Important:** GRID never invents or calculates a permanent MAC address. When a reliable value cannot be retrieved, it reports that information as unavailable.
+
+### 4. MAC Comparison & Change Detection
+
+GRID includes a MAC comparison engine that helps identify changes in device network identity.
+
+Capabilities include:
+
+- Current versus permanent MAC comparison.
+- MAC change history.
+- Duplicate current MAC detection.
+- Suspected MAC randomization rotation events.
+- MAC type classification.
+- Verification status tracking.
+- Historical change records.
+
+Potentially suspicious situations are reported as observations, not automatically treated as proof of spoofing or malicious activity.
+
+GRID does not merge separate devices merely because they share a MAC address or reuse an IP address.
+
+### 5. Continuous Network Monitoring
+
+GRID can periodically monitor the local network and track changes.
+
+Monitoring capabilities include:
+
+- New device detection.
+- Device IP address changes.
+- Online/offline state transitions.
+- Network interface changes.
+- MAC-related change events.
+- Background monitoring.
+- Configurable monitoring intervals.
+
+Notifications and activity records help users understand what changed and when.
+
+### 6. Network Topology Visualization
+
+GRID includes an interactive network topology view.
+
+It provides a visual representation of discovered network devices and their relationships to the monitored network.
+
+The interface includes:
+
+- Visual device representation.
+- Network topology visualization.
+- Trusted device highlighting.
+- Animated connections.
+- Device status visibility.
+
+### 7. Device Inventory
+
+Manage discovered devices through a centralized inventory.
+
+- View discovered devices.
+- Inspect device details.
+- Identify current and permanent MAC information.
+- View MAC verification status.
+- Assign custom device names.
+- Add notes.
+- Mark trusted devices.
+- Review device history.
+- Monitor online/offline status.
+
+### 8. Dashboard & Analytics
+
+The dashboard provides an overview of the monitored network.
+
+It includes:
+
+- Device statistics.
+- Network activity information.
+- Device inventory summaries.
+- Monitoring events.
 - Device status information.
-- Visual representation of network information.
+- Charts and analytics.
+- Recent activity feed.
 
-### 📄 7. Report Generation & Export
+### 9. Notifications & Event Tracking
 
-Generate reports in multiple formats:
+GRID records network events to help users investigate changes.
+
+Examples include:
+
+- New device detected.
+- Device IP changed.
+- Device went offline.
+- Device came online.
+- Duplicate MAC detected.
+- MAC address changed.
+- Suspected MAC rotation.
+- Network interface configuration changed.
+
+Events include timestamps and severity information, with notification acknowledgement support.
+
+### 10. Multi-Format Reporting
+
+Export network inventory and monitoring information in multiple formats.
 
 | Format | Description |
 |---|---|
-| CSV | Export device and event information |
-| JSON | Export structured network data |
-| HTML | Generate styled, self-contained reports |
-| PDF | Generate formatted PDF reports |
+| CSV | Device and event data |
+| Excel | Structured workbook with multiple sheets |
+| JSON | Machine-readable structured report |
+| HTML | Self-contained styled report |
+| PDF | Formatted PDF report |
 
-### 🛡️ 8. Trusted Device Management
-- Mark known devices as trusted.
-- Assign custom labels to devices.
-- Add notes to individual devices.
-- Distinguish trusted devices in the network topology.
-- Reduce new-device warnings for trusted devices.
+Reports can include:
 
-### ⚙️ 9. Customizable Settings
-- Configure network scanning timeouts.
-- Configure monitoring intervals.
-- Customize alert behavior.
-- Configure hostname resolution.
-- Save application preferences.
-- Reset settings to defaults.
+- Device names
+- IP addresses
+- Current MAC addresses
+- Permanent MAC addresses
+- Manufacturer information
+- MAC classification
+- Verification status
+- Detection sources
+- Network interfaces
+- Device types
+- Operating system estimates
+- Trusted status
+- Online status
+- MAC change history
+- Network events
 
 ---
 
-## 🛠️ Technologies Used
+## What's New in GRID 1.1.0
 
-| Technology | Purpose |
+GRID 1.1.0 introduces an expanded dual MAC address detection and identification system.
+
+Highlights:
+
+- Separate current and permanent MAC address storage.
+- Permanent MAC verification status.
+- Improved MAC classification.
+- Current-versus-permanent MAC comparison.
+- MAC change history.
+- Duplicate MAC detection.
+- Suspected MAC rotation detection.
+- DHCP lease corroboration.
+- Optional authorized router/AP client API.
+- Expanded device inventory details.
+- Updated CSV, Excel, JSON, HTML, and PDF exports.
+- Database schema migration support.
+
+### Honest MAC Identification
+
+A network scan can reveal a device's currently visible MAC address. It generally cannot reveal the factory-assigned permanent MAC address of a remote device.
+
+GRID therefore distinguishes between verified information, unverified information, and unavailable information.
+
+This prevents fabricated hardware identities from being presented as real evidence.
+
+---
+
+## Technology Stack
+
+| Component | Technology |
 |---|---|
-| Python 3 | Main programming language |
-| PySide6 | Desktop graphical interface |
-| Scapy | Network discovery and ARP scanning |
-| SQLite | Local database |
-| psutil | System and network interface information |
-| ReportLab | PDF report generation |
-| QThread | Background scanning and monitoring |
-| JSON / CSV / HTML | Report generation |
-
----
-
-## 📋 System Requirements
-
-- **Operating System:** Kali Linux (recommended).
-- **Other Supported Systems:** Debian/Ubuntu derivatives (best-effort support).
-- **Python:** 3.8 or newer.
-- **RAM:** Approximately 256 MB free memory.
-- **Disk Space:** Approximately 200 MB.
-- **Display:** Linux desktop environment with X11 or Wayland.
-- **Permissions:** Root privileges or `CAP_NET_RAW` for ARP discovery.
-
-**Note:** Without the required network permissions, GRID uses an ICMP fallback scan. MAC address and manufacturer information may therefore be unavailable.
-
----
-
-## 🚀 Installation
-
-### Method 1: Automatic Installation (Recommended)
-
-**Step 1 – Clone the repository**
-
-```bash
-git clone https://github.com/YOUR-USERNAME/grid.git
-```
-
-**Step 2 – Enter the project directory**
-
-```bash
-cd grid
-```
-
-**Step 3 – Run the installer**
-
-```bash
-sudo bash install.sh
-```
-
-The installer automatically:
-
-1. Checks system requirements.
-2. Detects the Linux distribution.
-3. Installs required system dependencies.
-4. Creates the application directory at `/opt/grid/`.
-5. Creates a Python virtual environment.
-6. Installs Python dependencies.
-7. Copies the application files.
-8. Creates a desktop application entry.
-9. Installs the application icon.
-10. Creates the `grid` terminal command.
-11. Verifies the installation.
-
-### Method 2: Manual Installation (Development)
-
-If you want to run GRID without installing it system-wide:
-
-**Step 1 – Clone the repository**
-
-```bash
-git clone https://github.com/YOUR-USERNAME/grid.git
-cd grid
-```
-
-**Step 2 – Install system dependencies**
-
-```bash
-sudo apt update
-sudo apt install -y python3 python3-pip python3-venv libpcap-dev
-```
-
-**Step 3 – Create a virtual environment**
-
-```bash
-python3 -m venv venv
-```
-
-**Step 4 – Activate the environment**
-
-```bash
-source venv/bin/activate
-```
-
-**Step 5 – Install Python dependencies**
-
-```bash
-pip install -r requirements.txt
-```
-
-**Step 6 – Launch GRID**
-
-```bash
-python run_grid.py
-```
-
----
-
-## ▶️ How to Use GRID
-
-### 1. Launch the Application
-
-After installation, launch GRID using:
-
-```bash
-grid
-```
-
-For full ARP scanning capabilities, use:
-
-```bash
-sudo grid
-```
-
-You can also launch GRID from your Kali Linux application menu.
-
-### 2. Select a Network Interface
-
-When GRID opens:
-
-- Locate the network interface selector in the top bar.
-- Select your active network interface.
-- Examples include `eth0` and `wlan0`.
-
-### 3. Scan Your Network
-
-Click:
-
-**SCAN NETWORK**
-
-GRID will scan the selected local network and display discovered devices.
-
-Depending on available permissions, it uses ARP discovery or ICMP fallback scanning.
-
-### 4. Explore Discovered Devices
-
-Navigate to **DEVICE INVENTORY** to inspect discovered devices.
-
-You can review:
-
-- IP address.
-- MAC address.
-- Hostname.
-- Manufacturer.
-- Device type.
-- Estimated operating system.
-- Online/offline status.
-
-You can also assign custom labels, add notes, and mark devices as trusted.
-
-### 5. Enable Continuous Monitoring
-
-Click:
-
-**START MONITOR**
-
-GRID will periodically scan the network and track changes.
-
-It can detect:
-
-- New devices.
-- IP address changes.
-- Offline devices.
-- Network interface changes.
-
-Detected events appear in the activity feed and notifications section.
-
-To stop monitoring, click:
-
-**STOP MONITOR**
-
-### 6. View Network Topology
-
-Open the **TOPOLOGY** section to explore the interactive visualization of discovered network devices.
-
-Trusted devices are visually distinguished in the topology.
-
-### 7. Analyze Network Activity
-
-Open **ANALYTICS** to view network statistics, device distribution, and activity trends.
-
-### 8. Generate Network Reports
-
-Navigate to **REPORTS**.
-
-Choose your preferred format:
-
-- CSV
-- JSON
-- HTML
-- PDF
-
-Select an output directory and click **GENERATE REPORT**.
-
-### 9. Customize Application Settings
-
-Open **SETTINGS** to configure:
-
-- Scan timeout.
-- Monitoring interval.
-- Alerts.
-- Hostname resolution.
-- Other application preferences.
-
-Your settings are saved automatically when you save your configuration.
-
----
-
-## 📁 Project Structure
+| Programming Language | Python 3 |
+| Desktop GUI | PySide6 / Qt |
+| Network Discovery | Scapy |
+| Network Interfaces | psutil |
+| Database | SQLite |
+| Data Persistence | Python sqlite3 |
+| Device Intelligence | Custom Python modules |
+| MAC Vendor Identification | OUI lookup |
+| Configuration | JSON |
+| CSV Export | Python csv |
+| Excel Export | openpyxl |
+| PDF Reports | ReportLab |
+| Logging | Python logging |
+| Background Tasks | QThread |
+
+## Application Architecture
+
+GRID follows a modular Python architecture.
 
 ```text
-grid/
+GRID/
 │
 ├── grid/
 │   ├── core/
@@ -332,19 +319,24 @@ grid/
 │   │
 │   ├── database/
 │   │   ├── manager.py
-│   │   ├── models.py
-│   │   └── migrations.py
+│   │   ├── migrations.py
+│   │   └── models.py
 │   │
 │   ├── discovery/
 │   │   ├── scanner.py
-│   │   └── interfaces.py
+│   │   ├── interfaces.py
+│   │   ├── local_mac.py
+│   │   ├── mac_analysis.py
+│   │   ├── dhcp_leases.py
+│   │   └── remote_sources.py
 │   │
 │   ├── intelligence/
 │   │   ├── engine.py
 │   │   ├── classifier.py
-│   │   ├── manufacturer.py
 │   │   ├── hostname.py
-│   │   └── os_detect.py
+│   │   ├── manufacturer.py
+│   │   ├── os_detect.py
+│   │   └── mac_comparison.py
 │   │
 │   ├── monitoring/
 │   │   ├── monitor.py
@@ -352,143 +344,315 @@ grid/
 │   │
 │   ├── export/
 │   │   ├── csv_export.py
+│   │   ├── excel_export.py
 │   │   ├── json_export.py
 │   │   ├── html_report.py
 │   │   └── pdf_report.py
 │   │
 │   ├── gui/
-│   │   ├── views/
-│   │   ├── widgets/
 │   │   ├── main_window.py
-│   │   └── theme.py
+│   │   ├── theme.py
+│   │   ├── views/
+│   │   └── widgets/
 │   │
 │   ├── assets/
-│   │
 │   ├── app.py
 │   └── __main__.py
 │
+├── tests/
 ├── install.sh
 ├── uninstall.sh
-├── run_grid.py
 ├── requirements.txt
+├── run_grid.py
+├── README.md
 ├── TESTING.md
-├── LICENSE
-└── README.md
+├── DUAL_MAC_UPGRADE.md
+└── LICENSE
+```
+
+Long-running operations such as scanning, enrichment, and monitoring are handled through background workers to keep the graphical interface responsive.
+
+## System Requirements
+
+| Requirement | Minimum / Supported |
+|---|---|
+| Primary OS | Kali Linux |
+| Other Linux distributions | Debian / Ubuntu derivatives |
+| Python | 3.8 or newer |
+| Display | X11 or Wayland desktop session |
+| Network | Active local network interface |
+| Database | SQLite |
+| Disk space | Approximately 200 MB |
+| Memory | Approximately 256 MB free RAM |
+
+Additional requirements:
+
+- Root privileges or `CAP_NET_RAW` for ARP discovery.
+- `ethtool` for authoritative Linux permanent MAC detection where supported.
+- Optional Python packages for Excel and PDF reporting.
+
+The dual-MAC local detection routines also contain platform-specific support for Windows and macOS. The packaged desktop installer is primarily designed for Kali Linux.
+
+## Installation
+
+### Method 1: Kali Linux Installer
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/GRID.git
+```
+
+Enter the project directory:
+
+```bash
+cd GRID
+```
+
+Run the installer:
+
+```bash
+sudo bash install.sh
+```
+
+The installer is designed to:
+
+1. Check system requirements.
+2. Detect the operating system.
+3. Install required system dependencies.
+4. Create an isolated Python virtual environment.
+5. Install Python dependencies.
+6. Install GRID under `/opt/grid/`.
+7. Create the desktop application launcher.
+8. Install the application icon.
+9. Create the `grid` terminal command.
+10. Verify the installation.
+
+### Method 2: Manual Installation
+
+Install system dependencies:
+
+```bash
+sudo apt update
+
+sudo apt install -y \
+    python3 \
+    python3-pip \
+    python3-venv \
+    python3-dev \
+    build-essential \
+    libpcap-dev \
+    ethtool
+```
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/GRID.git
+cd GRID
+```
+
+Create a virtual environment:
+
+```bash
+python3 -m venv venv
+```
+
+Activate it:
+
+```bash
+source venv/bin/activate
+```
+
+Install Python dependencies:
+
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Launch GRID:
+
+```bash
+python -m grid
+```
+
+Alternatively:
+
+```bash
+python run_grid.py
 ```
 
 ---
 
-## 🗄️ Application Data Locations
+## Launching GRID
 
-GRID stores its information locally.
+After installation, GRID can be opened in three ways.
 
-| Data | Location |
+**1. Application Menu**
+
+Open the Kali application launcher and search for:
+
+`GRID`
+
+**2. Terminal**
+
+```bash
+grid
+```
+
+**3. ARP Discovery with Elevated Privileges**
+
+```bash
+sudo grid
+```
+
+Root privileges are required for the application's Scapy-based ARP discovery path.
+
+Without the required privileges, GRID attempts an ICMP fallback scan. This mode may provide less device information, particularly MAC and manufacturer details.
+
+---
+
+## Getting Started
+
+### Step 1 — Launch GRID
+
+Open GRID from the Kali application menu or terminal.
+
+### Step 2 — Select a Network Interface
+
+Choose your active network interface, for example:
+
+- `eth0`
+- `wlan0`
+- `wlp2s0`
+
+### Step 3 — Discover Devices
+
+Click **SCAN NETWORK** to discover devices on the selected interface's local subnet.
+
+### Step 4 — Review Device Inventory
+
+Open the Device Inventory to inspect discovered devices and their available information.
+
+### Step 5 — Enable Monitoring
+
+Click **START MONITOR** to enable periodic background monitoring.
+
+### Step 6 — Investigate Changes
+
+Review notifications, activity records, device history, and MAC comparison results.
+
+### Step 7 — Export Reports
+
+Open the Reports section and select your preferred export format.
+
+---
+
+## Dual MAC Detection Explained
+
+A particularly important part of GRID is its handling of MAC addresses.
+
+A device can use a network-visible MAC address that differs from its factory-assigned permanent MAC.
+
+For example:
+
+| Field | Example |
 |---|---|
-| Application installation | `/opt/grid/` |
+| Current MAC | `02:11:22:33:44:55` |
+| Permanent MAC | `A4:5E:60:12:34:56` |
+| Classification | Randomized (suspected) |
+| Verification | Verified |
+
+The example above is illustrative only.
+
+GRID uses the available evidence to classify and compare addresses.
+
+### Verification statuses
+
+- **Verified:** Retrieved from an authoritative driver-level source.
+- **Unverified:** Available from a weaker or non-authoritative source.
+- **Unavailable:** No reliable permanent MAC information could be obtained.
+
+A locally administered MAC address is not automatically classified as randomized. GRID considers available manufacturer and address evidence before assigning its classification.
+
+### Important limitations
+
+- Remote ARP scans cannot reveal a remote adapter's factory MAC.
+- DHCP lease data does not prove a permanent MAC.
+- A changed MAC does not automatically prove spoofing.
+- Multiple IP addresses sharing a MAC do not necessarily represent one device.
+- Suspected MAC rotation is a heuristic observation, not definitive proof.
+
+---
+
+## Configuration & Data Storage
+
+GRID stores its configuration and application data locally.
+
+| Purpose | Location |
+|---|---|
 | Configuration | `~/.config/grid/config.json` |
 | SQLite database | `~/.local/share/grid/grid.db` |
-| Application logs | `~/.local/share/grid/logs/grid.log` |
+| Export directory | `~/.local/share/grid/exports/` |
+| Logs | `~/.local/share/grid/logs/` |
+
+Available configuration options include:
+
+- Scan timeout.
+- Automatic scanning.
+- Scan interval.
+- Hostname resolution.
+- Local permanent MAC detection.
+- DHCP lease corroboration.
+- Router API integration.
+- Monitoring interval.
+- New device alerts.
+- IP change alerts.
+- Offline device alerts.
+- Interface and GUI preferences.
+- Export settings.
+
+### Optional Router/API Integration
+
+GRID supports an optional authorized router or access-point client API.
+
+It is disabled by default.
+
+When enabled, the API token is read from the environment variable:
+
+```bash
+GRID_ROUTER_API_TOKEN
+```
+
+The token is not stored in GRID's configuration file.
+
+Only use router management APIs that you own or are explicitly authorized to access.
 
 ---
 
-## 🔐 Security & Privacy
+## Optional Dependencies
 
-GRID is designed for authorized local network discovery and monitoring.
+Some functionality depends on optional packages or system tools.
 
-- Network information is stored locally using SQLite.
-- GRID does not send discovered network data to remote servers.
-- GRID does not perform active exploitation.
-- GRID does not perform vulnerability scanning.
-- GRID does not intercept network traffic.
-- GRID does not intentionally modify network configurations.
-
-**Important:** Only scan networks that you own or have explicit permission to monitor. Unauthorized network scanning may violate applicable laws and policies.
-
----
-
-## 🧪 Testing
-
-GRID includes a testing document covering:
-
-- Installation and uninstallation.
-- Application launching.
-- Network interface detection.
-- ARP and ICMP discovery.
-- Device identification.
-- Continuous monitoring.
-- Database persistence.
-- Report generation.
-- GUI responsiveness.
-- Settings persistence.
-- Performance testing.
-
-See [TESTING.md](TESTING.md) for the testing procedures.
+| Dependency | Purpose | If unavailable |
+|---|---|---|
+| Scapy | ARP discovery | ICMP fallback |
+| ethtool | Linux permanent MAC detection | Permanent MAC reported unavailable |
+| openpyxl | Excel export | Excel export unavailable |
+| ReportLab | PDF export | PDF export unavailable |
+| psutil | Network interface information | Required for normal operation |
 
 ---
 
-## 🗑️ Uninstallation
+## Uninstallation
 
-To remove GRID from your system:
+To remove GRID:
 
 ```bash
 sudo bash uninstall.sh
 ```
 
-The uninstaller removes:
+The uninstaller removes the system installation, desktop launcher, icon, and terminal command.
 
-- `/opt/grid/`
-- Desktop application entry.
-- System application icon.
-- Terminal launcher.
-
-It asks whether you want to delete your configuration, database, and logs. Your user data is preserved by default.
-
----
-
-## 🛠️ Troubleshooting
-
-| Problem | Possible Solution |
-|---|---|
-| Permission denied during ARP scanning | Launch with `sudo grid` |
-| No devices discovered | Check your network interface and local connectivity |
-| Missing MAC addresses | Use ARP scanning with appropriate privileges |
-| Hostname resolution is slow | Disable hostname resolution in Settings |
-| GRID command not found | Run `hash -r` or open a new terminal |
-| Application fails to launch | Check the application log file |
-| Missing desktop icon | Refresh the desktop application database |
-
----
-
-## 🤝 Contributing
-
-Contributions, bug reports, feature suggestions, and improvements are welcome.
-
-1. Fork this repository.
-2. Create a new feature branch.
-3. Make your changes.
-4. Test your changes.
-5. Submit a pull request.
-
----
-
-## 📜 License
-
-This project is licensed under the **MIT License**.
-
-See the [LICENSE](LICENSE) file for details.
-
----
-
-## 📌 Version
-
-**Current Version:** 1.0.0
-
-**Project:** GRID – Network Intelligence Platform
-
-**Platform:** Kali Linux / Debian-based Linux
-
----
-
-<p align="center">
-  <b>GRID – SEE EVERY DEVICE. TRACK EVERY CHANGE. CONTROL YOUR NETWORK.</b>
-</p>
+**Your personal
