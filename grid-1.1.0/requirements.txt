@@ -1,0 +1,20 @@
+# GRID Network Intelligence Platform - Python dependencies
+# ============================================================
+# Core dependencies
+# (Version floors use two-component specifiers: PEP 440 compares release
+# segments zero-padded, so e.g. 6.5 == 6.5.0 -- identical constraints.)
+PySide6>=6.5
+scapy>=2.5
+psutil>=5.9
+
+# Optional: PDF export (reportlab)
+reportlab>=4.0
+
+# Optional: Excel export (openpyxl)
+openpyxl>=3.1
+
+# Optional but recommended: permanent MAC detection on Linux (ethtool)
+# is installed via APT (sudo apt install ethtool); see install.sh.
+
+# Note: sqlite3 is part of the Python standard library.
+# Note: socket, ipaddress, threading, json, csv are part of the standard library.
